@@ -18,6 +18,16 @@ jobs:
       - run: go build -o "$RUNNER_TEMP/jmap-mcp" .
       - run: go test -race ./...
 
+  # The package with its vendorHash, which goes stale with go.sum, and the
+  # NixOS module's VM test.
+  nix:
+    runs-on: nixos
+    steps:
+      - uses: https://github.com/actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: nix flake check --print-build-logs
+
   chart:
     runs-on: ubuntu-latest
     steps:
