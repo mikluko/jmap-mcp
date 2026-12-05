@@ -7,6 +7,12 @@ Versions up to 0.11.2 have no entries here.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-05
+
+### Added
+
+- A Nix flake: the package, and the NixOS module `services.jmap-mcp`, which runs the server in http mode.
+
 ## [0.15.2] - 2026-11-13
 
 ### Fixed
@@ -76,7 +82,8 @@ Versions up to 0.11.2 have no entries here.
 
 - **Breaking:** the server is no longer published to the MCP Registry as `io.github.mikluko/jmap-mcp`.
 
-[Unreleased]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.2...HEAD
+[Unreleased]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.16.0...HEAD
+[0.16.0]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.2...v0.16.0
 [0.15.2]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.1...v0.15.2
 [0.15.1]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.0...v0.15.1
 [0.15.0]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.14.0...v0.15.0
