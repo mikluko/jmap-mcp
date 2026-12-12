@@ -39,7 +39,7 @@ in
     attachmentURLTTL = lib.mkOption {
       type = lib.types.str;
       default = "5m";
-      example = "30s";
+      example = "15m";
       description = "How long a signed attachment link works, as a Go duration of at least 1s.";
     };
     environmentFile = lib.mkOption {

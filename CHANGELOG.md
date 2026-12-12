@@ -11,7 +11,7 @@ Versions up to 0.11.2 have no entries here.
 
 ### Added
 
-- `-attachment-url-ttl` sets how long a signed attachment link works. The NixOS module sets it with `services.jmap-mcp.attachmentURLTTL`.
+- `-attachment-url-ttl` sets how long a signed attachment link works. The NixOS module sets it with `services.jmap-mcp.attachmentURLTTL`, the Helm chart with `jmap.attachmentURL.ttl`.
 
 ### Changed
 
