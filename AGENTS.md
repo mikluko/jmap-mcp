@@ -120,7 +120,7 @@ Tools map closely to JMAP methods. Email mutation tools (`email_move`, `email_fl
 
 MCP tool names allow `[a-zA-Z0-9_\-.]`, max 128 chars. Use underscore-separated: `mailbox_get`, `email_query`, `sieve_get`.
 
-## Go MCP SDK Reference (go-sdk v1.3.x)
+## Go MCP SDK Reference (go-sdk v1.6.x)
 
 Import: `github.com/modelcontextprotocol/go-sdk/mcp`
 

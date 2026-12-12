@@ -1,8 +1,13 @@
 package main
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"runtime/debug"
+	"strings"
 	"testing"
+
+	"sarak.sh/mikluko/jmap-mcp/internal/server"
 )
 
 func TestReportedVersion(t *testing.T) {
@@ -26,6 +31,51 @@ func TestReportedVersion(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			if got := reportedVersion(tt.linked, tt.info); got != tt.want {
 				t.Errorf("reportedVersion(%q, %v) = %q, want %q", tt.linked, tt.info, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestHTTPHandlerOverLoopback(t *testing.T) {
+	srv := server.NewServer("test", "https://jmap.example.invalid/session")
+	ts := httptest.NewServer(newHTTPHandler(srv))
+	t.Cleanup(ts.Close)
+
+	tests := []struct {
+		name          string
+		host          string
+		forwardedHost string
+		contentType   string
+		want          int
+	}{
+		{"localhost", "", "", "application/json", http.StatusOK},
+		{"a content type with a charset", "", "", "application/json; charset=utf-8", http.StatusOK},
+		{"a proxy passing the original host as X-Forwarded-Host", "", "mcp.example.com", "application/json", http.StatusOK},
+		{"a foreign host", "mcp.example.com", "", "application/json", http.StatusForbidden},
+		{"a body a cross-site form can send", "", "", "text/plain", http.StatusUnsupportedMediaType},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			const initialize = `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"0"}}}`
+			req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, ts.URL, strings.NewReader(initialize))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tt.host != "" {
+				req.Host = tt.host
+			}
+			if tt.forwardedHost != "" {
+				req.Header.Set("X-Forwarded-Host", tt.forwardedHost)
+			}
+			req.Header.Set("Content-Type", tt.contentType)
+			req.Header.Set("Accept", "application/json, text/event-stream")
+			resp, err := ts.Client().Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer func() { _ = resp.Body.Close() }()
+			if resp.StatusCode != tt.want {
+				t.Errorf("got %d, want %d", resp.StatusCode, tt.want)
 			}
 		})
 	}

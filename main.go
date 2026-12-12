@@ -67,6 +67,16 @@ func runStdio(srv *server.Server) {
 }
 
 func runHTTP(srv *server.Server, addr string) {
+	log.Printf("Starting HTTP server on %s", addr)
+	if err := http.ListenAndServe(addr, newHTTPHandler(srv)); err != nil {
+		log.Fatalf("HTTP server error: %v", err)
+	}
+}
+
+// newHTTPHandler routes /health, /attachments/ and, on every other path, MCP.
+// MCP requests that arrive over loopback with a Host that is not localhost
+// get 403, the SDK's protection against DNS rebinding.
+func newHTTPHandler(srv *server.Server) http.Handler {
 	mcpHandler := mcp.NewStreamableHTTPHandler(
 		func(*http.Request) *mcp.Server { return srv.MCP() },
 		nil,
@@ -80,9 +90,5 @@ func runHTTP(srv *server.Server, addr string) {
 	})
 	mux.Handle("/attachments/", srv.AttachmentHandler())
 	mux.Handle("/", server.BaseURLMiddleware(server.TokenMiddleware(mcpHandler)))
-
-	log.Printf("Starting HTTP server on %s", addr)
-	if err := http.ListenAndServe(addr, mux); err != nil {
-		log.Fatalf("HTTP server error: %v", err)
-	}
+	return mux
 }
