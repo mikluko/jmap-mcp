@@ -9,7 +9,7 @@ Versions up to 0.11.2 have no entries here.
 
 ### Changed
 
-- **Breaking:** in http mode, an MCP request that arrives over a loopback address with a `Host` other than localhost gets 403. A reverse proxy on the same host sends the server's address as `Host` and the original one in `X-Forwarded-Host`, as the Helm chart's proxy does.
+- **Breaking:** in http mode, an MCP request that arrives over a loopback address with a `Host` other than localhost gets 403. A reverse proxy on the same host sends the server's address as `Host` and the original one in `X-Forwarded-Host`, as the Helm chart's proxy does. This includes a proxy in front of the NixOS module, which listens on 127.0.0.1 by default.
 - In http mode, an MCP POST whose `Content-Type` is not `application/json` gets 415.
 
 ### Security
