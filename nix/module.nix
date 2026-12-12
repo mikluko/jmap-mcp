@@ -36,6 +36,12 @@ in
       default = null;
       description = "The external base URL of signed attachment links; derived from each request when null.";
     };
+    attachmentURLTTL = lib.mkOption {
+      type = lib.types.str;
+      default = "5m";
+      example = "15m";
+      description = "How long a signed attachment link works, as a Go duration of at least 1s.";
+    };
     environmentFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -60,6 +66,7 @@ in
             (lib.getExe cfg.package)
             "-mode=http"
             "-listen=${cfg.listen}"
+            "-attachment-url-ttl=${cfg.attachmentURLTTL}"
           ]
           ++ lib.optional cfg.enableSend "-enable-send"
           ++ lib.optional cfg.enableSieve "-enable-sieve"

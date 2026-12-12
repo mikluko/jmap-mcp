@@ -12,6 +12,7 @@ self: {
         enable = true;
         sessionURL = "https://mail.example.invalid/jmap/session";
         enableSieve = true;
+        attachmentURLTTL = "90s";
       };
     };
 
@@ -20,6 +21,7 @@ self: {
     machine.wait_for_open_port(8080)
     machine.succeed("curl -sf http://127.0.0.1:8080/health")
     machine.succeed("systemctl show -p ExecStart jmap-mcp.service | grep -- -enable-sieve")
+    machine.succeed("systemctl show -p ExecStart jmap-mcp.service | grep -- -attachment-url-ttl=90s")
     machine.fail("systemctl show -p ExecStart jmap-mcp.service | grep -- -enable-send")
   '';
 }

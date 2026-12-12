@@ -7,6 +7,16 @@ Versions up to 0.11.2 have no entries here.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-12
+
+### Added
+
+- `-attachment-url-ttl` sets how long a signed attachment link works. The NixOS module sets it with `services.jmap-mcp.attachmentURLTTL`, the Helm chart with `jmap.attachmentURL.ttl`.
+
+### Changed
+
+- Signed attachment links expire 5 minutes after issuance by default, where they expired after 30 seconds.
+
 ## [0.16.0] - 2026-12-05
 
 ### Added
@@ -83,6 +93,7 @@ Versions up to 0.11.2 have no entries here.
 - **Breaking:** the server is no longer published to the MCP Registry as `io.github.mikluko/jmap-mcp`.
 
 [Unreleased]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.16.0...HEAD
+[0.17.0]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.16.0...v0.17.0
 [0.16.0]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.2...v0.16.0
 [0.15.2]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.1...v0.15.2
 [0.15.1]: https://sarak.sh/mikluko/jmap-mcp/compare/v0.15.0...v0.15.1

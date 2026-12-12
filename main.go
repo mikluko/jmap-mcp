@@ -47,7 +47,7 @@ func main() {
 		opts = append(opts, server.WithSieve())
 	}
 	if cfg.Mode == "http" {
-		opts = append(opts, server.WithAttachmentURL(cfg.AttachmentURLSecret, cfg.ExternalURL))
+		opts = append(opts, server.WithAttachmentURL(cfg.AttachmentURLSecret, cfg.ExternalURL, cfg.AttachmentURLTTL))
 	}
 	info, _ := debug.ReadBuildInfo()
 	srv := server.NewServer(reportedVersion(version, info), cfg.SessionURL, opts...)

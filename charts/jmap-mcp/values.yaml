@@ -23,12 +23,14 @@ jmap:
   enableSieve: false
 
   # Signed attachment URL settings (email_attachment_url tool).
-  # URLs are sealed capabilities served from /attachments/ and expire 30 s
-  # after issuance.
+  # URLs are sealed capabilities served from /attachments/.
   attachmentURL:
     # External base URL for generated links (e.g. https://jmap-mcp.example.com).
     # Empty: derived per-request from X-Forwarded-Proto/X-Forwarded-Host.
     externalURL: ""
+    # How long a link works, as a Go duration of at least 1s. Until then,
+    # anyone holding the link can fetch the attachment.
+    ttl: "5m"
     # Secret sealing URL claims. Must be shared across replicas so a URL
     # issued by one replica can be served by another.
     # Empty: auto-generated once and persisted in a chart-managed Secret.

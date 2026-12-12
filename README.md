@@ -26,7 +26,7 @@ Tools map closely to JMAP methods. Email mutation tools provide structured conve
 | `email_move`   | `Email/set`  | Move emails to a different mailbox                             |
 | `email_flag`   | `Email/set`  | Set or remove flags (seen, flagged, answered, draft)           |
 | `email_delete` | `Email/set`  | Delete emails (move to Trash or permanently destroy)           |
-| `email_attachment_url` | Blob download | Signed URL streaming an attachment, expires in 30 s (HTTP mode only) |
+| `email_attachment_url` | Blob download | Signed URL streaming an attachment, expires after `-attachment-url-ttl` (HTTP mode only) |
 
 ### Identity
 
@@ -63,10 +63,11 @@ Tools map closely to JMAP methods. Email mutation tools provide structured conve
 | `-enable-send`        | `false` | Enable the `email_submission_set` tool (off by default)                     |
 | `-enable-sieve`       | `false` | Enable Sieve script tools (off by default, requires JMAP server support)    |
 | `-external-url`       | derived | External base URL for signed attachment links; default derives from the request (`X-Forwarded-Proto`/`X-Forwarded-Host` aware) |
+| `-attachment-url-ttl` | `5m`    | Lifetime of signed attachment links, as a Go duration of at least `1s` (http mode only) |
 
 In HTTP mode, the token can be passed per-request via `Authorization: Bearer <token>` header or `jmap_token` query parameter (query parameter takes precedence).
 
-In HTTP mode, `email_attachment_url` returns a link served from `/attachments/` that expires 30 seconds after issuance. The link is an AES-GCM sealed capability: it embeds the JMAP token, account, and blob IDs, so the endpoint streams the attachment from the JMAP server without any additional authentication and stores nothing on disk.
+In HTTP mode, `email_attachment_url` returns a link served from `/attachments/` that expires 5 minutes after issuance, or after `-attachment-url-ttl`. Until then, anyone holding the link can fetch the attachment. The link is an AES-GCM sealed capability: it embeds the JMAP token, account, and blob IDs, so the endpoint streams the attachment from the JMAP server without any additional authentication and stores nothing on disk.
 
 ## Installation
 

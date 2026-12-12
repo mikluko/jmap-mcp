@@ -57,6 +57,9 @@ spec:
           {{- with .Values.jmap.attachmentURL.externalURL }}
           - -external-url={{ . }}
           {{- end }}
+          {{- with .Values.jmap.attachmentURL.ttl }}
+          - -attachment-url-ttl={{ . }}
+          {{- end }}
         env:
         - name: JMAP_SESSION_URL
           value: {{ required "jmap.sessionURL is required" .Values.jmap.sessionURL | quote }}

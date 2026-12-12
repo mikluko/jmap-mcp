@@ -26,7 +26,7 @@ const serverInstructions = `JMAP MCP Server — email and Sieve script managemen
 
 **Managing email**: use email_move to move between mailboxes, email_flag to mark as read/flagged/answered, email_delete to trash or permanently destroy.
 
-**Attachments**: email_get lists each email's attachments with their blob IDs; pass an email ID (and blob ID when there are several) to email_attachment_url (available in HTTP mode only) to obtain a signed download URL. The URL expires 30 seconds after issuance — fetch it immediately with any HTTP client.
+**Attachments**: email_get lists each email's attachments with their blob IDs; pass an email ID (and blob ID when there are several) to email_attachment_url (available in HTTP mode only) to obtain a signed download URL. The URL expires soon after issuance, at the time given in the result — fetch it immediately with any HTTP client.
 
 **Managing mailboxes**: use mailbox_set to create, rename, reparent, or destroy mailboxes.
 

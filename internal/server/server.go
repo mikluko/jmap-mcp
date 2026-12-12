@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"sarak.sh/mikluko/jmap"
@@ -36,8 +37,9 @@ func WithSieve() Option {
 // WithAttachmentURL enables the email_attachment_url tool and the
 // /attachments/ streaming endpoint (http mode only). secret seals URL claims;
 // empty means a random per-process key. externalURL overrides the
-// request-derived base URL when building download links.
-func WithAttachmentURL(secret string, externalURL string) Option {
+// request-derived base URL when building download links. ttl is how long a
+// link works: until then, anyone holding it can fetch the attachment.
+func WithAttachmentURL(secret string, externalURL string, ttl time.Duration) Option {
 	return func(s *Server) {
 		urler, err := newAttachmentURLer(secret)
 		if err != nil {
@@ -46,6 +48,7 @@ func WithAttachmentURL(secret string, externalURL string) Option {
 		}
 		s.attachmentURL = urler
 		s.externalURL = externalURL
+		s.attachmentURLTTL = ttl
 	}
 }
 
@@ -58,6 +61,7 @@ type Server struct {
 	enableSieve           bool
 	attachmentURL         *attachmentURLer // nil unless signed attachment URLs are enabled
 	externalURL           string           // explicit base URL for signed download links
+	attachmentURLTTL      time.Duration    // lifetime of signed download links
 }
 
 // NewServer creates a new MCP server with JMAP tools.
