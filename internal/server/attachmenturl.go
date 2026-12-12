@@ -16,11 +16,6 @@ import (
 	"sarak.sh/mikluko/jmap"
 )
 
-// attachmentURLTTL bounds the life of a signed attachment URL. Deliberately
-// short: the URL is an unauthenticated capability carrying a sealed JMAP
-// token, meant to be fetched immediately after issuance, not shared or stored.
-const attachmentURLTTL = 30 * time.Second
-
 // attachmentURLer seals attachment download claims into opaque expiring URL
 // tokens and opens them back. Claims are AES-GCM encrypted: they carry the
 // JMAP bearer token, which must never appear in a URL in the clear.

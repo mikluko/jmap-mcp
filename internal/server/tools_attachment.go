@@ -21,7 +21,7 @@ type EmailAttachmentURLInput struct {
 
 var emailAttachmentURLTool = &mcp.Tool{
 	Name:        "email_attachment_url",
-	Description: "Return a signed URL that streams an email attachment directly from the mail server. The URL requires no authentication and EXPIRES 30 SECONDS after issuance — fetch it immediately (e.g. with curl or a download tool), do not store it for later. Use email_get to list attachments and their blob IDs.",
+	Description: "Return a signed URL that streams an email attachment directly from the mail server. The URL requires no authentication and EXPIRES soon after issuance, at the time given in the result — fetch it immediately (e.g. with curl or a download tool), do not store it for later. Use email_get to list attachments and their blob IDs.",
 	Annotations: readOnlyAnnotations,
 }
 
@@ -44,7 +44,7 @@ func (s *Server) handleEmailAttachmentURL(ctx context.Context, _ *mcp.CallToolRe
 		return errorResult(err), nil, nil
 	}
 
-	expiresAt := time.Now().Add(attachmentURLTTL).UTC()
+	expiresAt := time.Now().Add(s.attachmentURLTTL).UTC()
 	opaque, err := s.attachmentURL.seal(&attachmentClaims{
 		Token:   token,
 		Account: string(accountID),
@@ -63,7 +63,7 @@ func (s *Server) handleEmailAttachmentURL(ctx context.Context, _ *mcp.CallToolRe
 	}
 	return textResult(fmt.Sprintf(
 		"Attachment %s (%s, %d bytes) available for the next %d seconds at:\n%s/attachments/%s\nFetch it now; the link expires at %s.",
-		name, part.Type, part.Size, int(attachmentURLTTL.Seconds()),
+		name, part.Type, part.Size, int(s.attachmentURLTTL.Seconds()),
 		strings.TrimSuffix(base, "/"), opaque,
 		expiresAt.Format(time.RFC3339),
 	)), nil, nil

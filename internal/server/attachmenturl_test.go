@@ -98,7 +98,7 @@ func TestAttachmentURLerRejects(t *testing.T) {
 
 func TestAttachmentHandlerAuth(t *testing.T) {
 	srv := NewServer("test", "https://jmap.example.invalid/session",
-		WithAttachmentURL("test-secret", ""))
+		WithAttachmentURL("test-secret", "", time.Minute))
 	handler := srv.AttachmentHandler()
 
 	get := func(path string) *httptest.ResponseRecorder {
