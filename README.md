@@ -67,6 +67,8 @@ Tools map closely to JMAP methods. Email mutation tools provide structured conve
 
 In HTTP mode, the token can be passed per-request via `Authorization: Bearer <token>` header or `jmap_token` query parameter (query parameter takes precedence).
 
+In HTTP mode, an MCP request that arrives over a loopback address with a `Host` other than localhost gets 403, as protection against DNS rebinding. A reverse proxy on the same host sends the server's own address as `Host` and the original one in `X-Forwarded-Host`.
+
 In HTTP mode, `email_attachment_url` returns a link served from `/attachments/` that expires 5 minutes after issuance, or after `-attachment-url-ttl`. Until then, anyone holding the link can fetch the attachment. The link is an AES-GCM sealed capability: it embeds the JMAP token, account, and blob IDs, so the endpoint streams the attachment from the JMAP server without any additional authentication and stores nothing on disk.
 
 ## Installation

@@ -22,7 +22,12 @@ in
     listen = lib.mkOption {
       type = lib.types.str;
       default = "127.0.0.1:8080";
-      description = "The address the HTTP server listens on.";
+      description = ''
+        The address the HTTP server listens on. Over a loopback address it
+        answers MCP requests with a Host of localhost alone, so a reverse
+        proxy there sets that Host and passes the original in
+        X-Forwarded-Host.
+      '';
     };
     sessionURL = lib.mkOption {
       type = lib.types.str;

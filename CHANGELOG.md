@@ -7,6 +7,15 @@ Versions up to 0.11.2 have no entries here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** in http mode, an MCP request that arrives over a loopback address with a `Host` other than localhost gets 403. A reverse proxy on the same host sends the server's address as `Host` and the original one in `X-Forwarded-Host`, as the Helm chart's proxy does. This includes a proxy in front of the NixOS module, which listens on 127.0.0.1 by default.
+- In http mode, an MCP POST whose `Content-Type` is not `application/json` gets 415.
+
+### Security
+
+- The server is built with Go 1.27.5, golang.org/x/net 0.64.0 and the MCP Go SDK 1.6.1, which fix the vulnerabilities govulncheck reports in the versions before, among them GO-2026-5771 (DNS rebinding) and GO-2026-4773 (cross-site tool execution).
+
 ## [0.17.0] - 2026-12-12
 
 ### Added

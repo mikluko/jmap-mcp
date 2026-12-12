@@ -61,6 +61,9 @@ data:
       services:
         mcp-backend:
           loadBalancer:
+            # The server answers 403 to a request that arrives over loopback
+            # with a foreign Host. It reads the original from X-Forwarded-Host.
+            passHostHeader: false
             servers:
               - url: "http://127.0.0.1:{{ .Values.server.port }}"
 {{- end }}
